@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Popularity 3D Lab</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./viz.bundle.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>News Popularity 3D Lab</h1>
+          <p>Tune an article, call the live Gradio API Space, and watch your article land in the 3D popularity universe.</p>
+          <p class="members">Muhammad Hanzala Rana (24108174) · Muhammad Yawar Abbas (24108288)</p>
+        </div>
+        <div class="links">
+          <a href="https://huggingface.co/spaces/HanzuRana/News_popularity" target="_blank" rel="noopener">API Space</a>
+          <a href="https://huggingface.co/HanzuRana/news-popularity-models" target="_blank" rel="noopener">Model Repo</a>
+          <span id="apiStatus" class="status-pill">API: Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel controls-panel">
+        <form id="predictForm">
+          <div class="row-2">
+            <label>
+              <span>Channel</span>
+              <select id="channel">
+                <option value="Tech" selected>Tech</option>
+                <option value="Business">Business</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="Social Media">Social Media</option>
+                <option value="World">World</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Publish day</span>
+              <select id="day">
+                <option value="Monday">Monday</option>
+                <option value="Tuesday" selected>Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </label>
+          </div>
+
+          <details open class="accordion">
+            <summary>Article structure</summary>
+            <div class="sliders">
+              <div class="slider-row"><label for="title_words">Title length (words) <b id="v_title_words">10</b></label><input type="range" id="title_words" min="3" max="20" step="1" value="10" /></div>
+              <div class="slider-row"><label for="content_words">Body length (words) <b id="v_content_words">540</b></label><input type="range" id="content_words" min="0" max="4000" step="10" value="540" /></div>
+              <div class="slider-row"><label for="links">Links in article <b id="v_links">10</b></label><input type="range" id="links" min="0" max="100" step="1" value="10" /></div>
+              <div class="slider-row"><label for="self_links">Links to other Mashable articles <b id="v_self_links">3</b></label><input type="range" id="self_links" min="0" max="40" step="1" value="3" /></div>
+              <div class="slider-row"><label for="images">Images <b id="v_images">1</b></label><input type="range" id="images" min="0" max="50" step="1" value="1" /></div>
+              <div class="slider-row"><label for="videos">Videos <b id="v_videos">0</b></label><input type="range" id="videos" min="0" max="20" step="1" value="0" /></div>
+              <div class="slider-row"><label for="keywords">Keywords in metadata <b id="v_keywords">7</b></label><input type="range" id="keywords" min="1" max="10" step="1" value="7" /></div>
+              <div class="slider-row"><label for="avg_word_len">Average word length <b id="v_avg_word_len">4.50</b></label><input type="range" id="avg_word_len" min="3" max="7" step="0.05" value="4.5" /></div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>Tone &amp; reach signals</summary>
+            <div class="sliders">
+              <div class="slider-row"><label for="subjectivity">Body subjectivity <b id="v_subjectivity">0.44</b></label><input type="range" id="subjectivity" min="0" max="1" step="0.01" value="0.44" /></div>
+              <div class="slider-row"><label for="sentiment">Body sentiment polarity <b id="v_sentiment">0.12</b></label><input type="range" id="sentiment" min="-0.5" max="0.8" step="0.01" value="0.12" /></div>
+              <div class="slider-row"><label for="t_subj">Title subjectivity <b id="v_t_subj">0.15</b></label><input type="range" id="t_subj" min="0" max="1" step="0.01" value="0.15" /></div>
+              <div class="slider-row"><label for="t_sent">Title sentiment polarity <b id="v_t_sent">0.00</b></label><input type="range" id="t_sent" min="-1" max="1" step="0.01" value="0" /></div>
+              <div class="slider-row"><label for="kw_avg_avg">Average shares of keywords <b id="v_kw_avg_avg">3100</b></label><input type="range" id="kw_avg_avg" min="0" max="15000" step="50" value="3100" /></div>
+              <div class="slider-row"><label for="self_ref">Average shares of referenced articles <b id="v_self_ref">2200</b></label><input type="range" id="self_ref" min="0" max="20000" step="50" value="2200" /></div>
+            </div>
+          </details>
+
+          <button type="submit" id="predictBtn" class="primary-btn">Predict popularity</button>
+        </form>
+      </section>
+
+      <section class="viz-col">
+        <div id="news3d">
+          <div class="nv-canvas"></div>
+          <div class="nv-bar">
+            <button type="button" data-mode="map" class="on">Article universe</button>
+            <button type="button" data-mode="bars">Model arena</button>
+          </div>
+          <div class="nv-tip"></div>
+          <div class="nv-legend"></div>
+        </div>
+
+        <div id="verdictBox" class="panel verdict-box">
+          <h3>Press <strong>Predict popularity</strong> to drop your article into the 3D universe.</h3>
+          <p class="muted">Predictions are computed live by <code>HanzuRana/News_popularity</code>.</p>
+        </div>
+
+        <div class="results-grid">
+          <div class="panel">
+            <h4>Model-by-model probability</h4>
+            <div id="modelProbs" class="probs-list"><p class="muted">Waiting for prediction…</p></div>
+          </div>
+          <div class="panel">
+            <h4>What would move the needle</h4>
+            <div id="suggestionsBox" class="sugg-list"><p class="muted">Waiting for prediction…</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="comparison-section">
+      <div class="panel">
+        <div class="section-head">
+          <h2>Model Comparison &amp; Published Research</h2>
+          <p class="muted">Hold-out test set: <strong>7,929</strong> articles (stratified 20%). Target: <em>shares ≥ 1,400</em> (dataset median). Switch the 3D view above to <strong>Model arena</strong> to inspect these bars in 3D.</p>
+        </div>
+        <div class="results-grid">
+          <div>
+            <h4>Our Models</h4>
+            <div class="table-wrap">
+              <table id="ourModelsTable">
+                <thead><tr><th>Model</th><th>Accuracy</th><th>AUC</th><th>F1</th></tr></thead>
+                <tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h4>Comparison with Published Work</h4>
+            <div class="table-wrap">
+              <table id="litTable">
+                <thead><tr><th>Source / Model</th><th>Accuracy</th><th>AUC</th></tr></thead>
+                <tbody><tr><td colspan="3" class="muted">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="muted refs">
+          <strong>References:</strong>
+          (1) Fernandes, K., Vinagre, P., &amp; Cortez, P. (2015), <em>A Proactive Intelligent Decision Support System for Predicting the Popularity of Online News</em>, EPIA 2015 ·
+          (2) Tsai, M.-J., &amp; Wu, Y.-Q. (2022), <em>Predicting online news popularity based on machine learning</em>, Computers &amp; Electrical Engineering ·
+          Dataset: UCI Machine Learning Repository (doi:10.24432/C5NS3V).
+          (Note: Fernandes et al. use rolling windows; Tsai &amp; Wu use imbalanced anomaly-detection framing with cover-image features, so treat the comparison as a yardstick.)
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

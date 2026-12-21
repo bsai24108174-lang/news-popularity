@@ -1,0 +1,34 @@
+{
+  "model_name": "news-popularity-models",
+  "repo_id": "HanzuRana/news-popularity-models",
+  "task": "tabular-classification",
+  "dataset": "UCI Online News Popularity (39,644 articles, 58 features)",
+  "threshold_shares": 1400,
+  "headline_model": "Random Forest",
+  "models": [
+    "Logistic Regression",
+    "Decision Tree",
+    "KNN (k=25)",
+    "Random Forest",
+    "AdaBoost",
+    "Naive Bayes"
+  ],
+  "artifacts": {
+    "bundle": "sklearn_bundle.joblib",
+    "metrics": "metrics.json",
+    "results": "results.csv"
+  },
+  "environment": {
+    "python": "3.12",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "group_members": [
+    { "name": "Muhammad Hanzala Rana", "id": "24108174" },
+    { "name": "Muhammad Yawar Abbas", "id": "24108288" }
+  ],
+  "spaces": {
+    "api": "https://huggingface.co/spaces/HanzuRana/news-popularity-api",
+    "web_3d": "https://huggingface.co/spaces/HanzuRana/news-popularity-3d"
+  }
+}
