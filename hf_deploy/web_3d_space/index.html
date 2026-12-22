@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>News Popularity 3D Lab</title>
   <link rel="stylesheet" href="./style.css" />
-  <script src="./viz.bundle.js" defer></script>
 </head>
 <body>
   <div class="container">
@@ -89,7 +88,12 @@
           <div class="nv-canvas"></div>
           <div class="nv-bar">
             <button type="button" data-mode="map" class="on">Article universe</button>
-            <button type="button" data-mode="bars">Model arena</button>
+            <button type="button" data-mode="live">Model arena (Live)</button>
+            <button type="button" data-mode="bench">Benchmark vs. Papers</button>
+          </div>
+          <div class="nv-bar-right">
+            <button type="button" id="orbitToggle" class="on">Orbit: ON</button>
+            <button type="button" id="resetView">Reset View</button>
           </div>
           <div class="nv-tip"></div>
           <div class="nv-legend"></div>

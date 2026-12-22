@@ -1,7 +1,11 @@
 import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+import { bootViz } from "./viz.js";
 
 const API_SPACE = "HanzuRana/News_popularity";
 let clientPromise = null;
+let isPredicting = false;
+
+bootViz();
 
 function getClient() {
   if (!clientPromise) {
@@ -43,19 +47,24 @@ function setStatus(text, kind = "") {
 function renderResults(res) {
   const pct = (res.probability_popular * 100).toFixed(1);
   const thresh = Number(res.threshold_shares || 1400).toLocaleString();
+  const ch = document.getElementById("channel").value;
+  const dy = document.getElementById("day").value;
   verdictBox.innerHTML = `
-    <h2>${res.verdict}</h2>
-    <p class="muted"><strong>${pct}%</strong> chance of reaching ≥ ${thresh} shares (Random Forest)</p>
+    <h2>Our Project: ${res.verdict} (${pct}%)</h2>
+    <p class="muted"><strong>${ch}</strong> article published on <strong>${dy}</strong> · <strong>${pct}%</strong> chance of reaching ≥ ${thresh} shares (Random Forest)</p>
   `;
 
   const entries = Object.entries(res.model_probabilities || {}).sort((a, b) => b[1] - a[1]);
   modelProbsEl.innerHTML = entries
-    .map(([name, prob]) => `
+    .map(([name, prob]) => {
+      const displayName = name === "Random Forest" ? "Our Project (Random Forest)" : name;
+      return `
       <div class="prob-item">
-        <div class="prob-head"><span>${name}</span><strong>${(prob * 100).toFixed(1)}%</strong></div>
+        <div class="prob-head"><span>${displayName}</span><strong>${(prob * 100).toFixed(1)}%</strong></div>
         <div class="prob-bar-bg"><div class="prob-bar" style="width:${Math.max(2, prob * 100).toFixed(1)}%"></div></div>
       </div>
-    `)
+    `;
+    })
     .join("");
 
   const sug = res.suggestions || [];
@@ -75,11 +84,12 @@ function renderResults(res) {
   }
 }
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+async function runPrediction() {
+  if (isPredicting) return;
+  isPredicting = true;
   btn.disabled = true;
-  btn.textContent = "Predicting…";
-  setStatus("API: Calling Space…", "loading");
+  btn.textContent = "Updating prediction…";
+  setStatus("API: Predicting…", "loading");
 
   const payload = [
     Number(document.getElementById("title_words").value),
@@ -114,10 +124,35 @@ form.addEventListener("submit", async (e) => {
       <p class="muted">${err.message || err}. If the Space was sleeping, wait a moment and try again.</p>
     `;
   } finally {
+    isPredicting = false;
     btn.disabled = false;
     btn.textContent = "Predict popularity";
   }
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  runPrediction();
 });
+
+// Auto-update prediction & 3D arena immediately when switching Channel, Publish day, or tweaking any slider
+let debounceTimer = null;
+function schedulePrediction() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    runPrediction();
+  }, 350);
+}
+
+document.getElementById("channel").addEventListener("change", runPrediction);
+document.getElementById("day").addEventListener("change", runPrediction);
+for (const id of SLIDER_IDS) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("change", schedulePrediction);
+}
+
+// Run initial prediction on load so the 3D scene & Model arena are populated immediately
+runPrediction();
 
 async function loadComparisonTables() {
   try {
@@ -139,7 +174,7 @@ async function loadComparisonTables() {
 
     const best = ours[0];
     const litRows = [
-      ...(best ? [{ model: `This project – ${best.model}`, accuracy: best.accuracy, auc: best.auc, ours: true }] : []),
+      ...(best ? [{ model: `Our Project (${best.model})`, accuracy: best.accuracy, auc: best.auc, ours: true }] : []),
       ...(data.literature || []),
     ];
     const litBody = document.querySelector("#litTable tbody");

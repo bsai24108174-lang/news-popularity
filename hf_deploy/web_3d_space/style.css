@@ -152,17 +152,18 @@ select {
   background: radial-gradient(120% 120% at 50% 0%, #12203d 0%, #070b14 70%);
 }
 #news3d .nv-canvas { position: absolute; inset: 0; }
-#news3d .nv-bar { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; z-index: 3; }
+#news3d .nv-bar { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 3; }
+#news3d .nv-bar-right { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 3; }
 #news3d button {
-  background: rgba(15, 22, 38, 0.85);
+  background: rgba(15, 22, 38, 0.88);
   color: var(--mute);
   border: 1px solid var(--line);
   padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
-  font: 500 13px system-ui;
+  font: 500 12.5px system-ui;
 }
-#news3d button.on { background: var(--amber); color: #10131c; border-color: var(--amber); }
+#news3d button.on { background: var(--amber); color: #10131c; border-color: var(--amber); font-weight: 600; }
 #news3d .nv-legend {
   position: absolute;
   bottom: 10px;
