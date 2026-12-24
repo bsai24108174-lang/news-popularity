@@ -56,6 +56,7 @@
   - **Landscape & Models** update live when you change sliders, channel, or publish day.
   - **Accuracy** stays fixed because it shows hold-out test accuracy on the **7,929 unseen test articles**, not a single-article score.
 - **Tabular input:** Models use pre-publication numeric features (counts, metadata, channel, publish day) rather than reading raw article text.
+- **Why minimum sliders aren't 0%:** Classifiers output real probabilities (never a hard 0%), and unshown features default to dataset medians — so even extreme/0-word inputs still return a non-zero probability (e.g., *Very likely unpopular*).
 - **Hosted on Hugging Face:** Static Space at https://huggingface.co/spaces/HanzuRana/news-popularity-3d.
 
 ---
