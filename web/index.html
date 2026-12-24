@@ -12,13 +12,13 @@
       <div class="hero-top">
         <div>
           <h1>News Popularity 3D Lab</h1>
-          <p>Tune an article, call the live Gradio API Space, and watch your article land in the 3D popularity universe.</p>
+          <p>Tune an article, and watch your article land on a 3D popularity landscape.</p>
           <p class="members">Muhammad Hanzala Rana (24108174) · Muhammad Yawar Abbas (24108288)</p>
         </div>
         <div class="links">
-          <a href="https://huggingface.co/spaces/HanzuRana/News_popularity" target="_blank" rel="noopener">API Space</a>
+          <a href="https://github.com/bsai24108174-lang/news-popularity" target="_blank" rel="noopener">GitHub</a>
           <a href="https://huggingface.co/HanzuRana/news-popularity-models" target="_blank" rel="noopener">Model Repo</a>
-          <span id="apiStatus" class="status-pill">API: Ready</span>
+          <span id="apiStatus" class="status-pill">Loading models…</span>
         </div>
       </div>
     </header>
@@ -87,9 +87,9 @@
         <div id="news3d">
           <div class="nv-canvas"></div>
           <div class="nv-bar">
-            <button type="button" data-mode="map" class="on">Article universe</button>
-            <button type="button" data-mode="live">Model arena (Live)</button>
-            <button type="button" data-mode="bench">Benchmark vs. Papers</button>
+            <button type="button" data-mode="map" class="on">Landscape</button>
+            <button type="button" data-mode="live">Models</button>
+            <button type="button" data-mode="bench">Accuracy</button>
           </div>
           <div class="nv-bar-right">
             <button type="button" id="orbitToggle" class="on">Orbit: ON</button>
@@ -100,8 +100,8 @@
         </div>
 
         <div id="verdictBox" class="panel verdict-box">
-          <h3>Press <strong>Predict popularity</strong> to drop your article into the 3D universe.</h3>
-          <p class="muted">Predictions are computed live by <code>HanzuRana/News_popularity</code>.</p>
+          <h3>Press <strong>Predict popularity</strong> to drop your article onto the 3D landscape.</h3>
+          <p class="muted">Predictions run in your browser.</p>
         </div>
 
         <div class="results-grid">
@@ -120,36 +120,17 @@
     <section class="comparison-section">
       <div class="panel">
         <div class="section-head">
-          <h2>Model Comparison &amp; Published Research</h2>
-          <p class="muted">Hold-out test set: <strong>7,929</strong> articles (stratified 20%). Target: <em>shares ≥ 1,400</em> (dataset median). Switch the 3D view above to <strong>Model arena</strong> to inspect these bars in 3D.</p>
+          <h2>Model accuracy</h2>
+          <p class="muted">Tested on 7,929 articles the models never trained on. Highlighted rows apply methods from the IEEE papers below.</p>
         </div>
-        <div class="results-grid">
-          <div>
-            <h4>Our Models</h4>
-            <div class="table-wrap">
-              <table id="ourModelsTable">
-                <thead><tr><th>Model</th><th>Accuracy</th><th>AUC</th><th>F1</th></tr></thead>
-                <tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-          <div>
-            <h4>Comparison with Published Work</h4>
-            <div class="table-wrap">
-              <table id="litTable">
-                <thead><tr><th>Source / Model</th><th>Accuracy</th><th>AUC</th></tr></thead>
-                <tbody><tr><td colspan="3" class="muted">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
+        <div class="table-wrap">
+          <table id="ourModelsTable"><thead><tr><th>Model</th><th>Accuracy</th><th>AUC</th><th>F1</th></tr></thead><tbody></tbody></table>
         </div>
-        <p class="muted refs">
-          <strong>References:</strong>
-          (1) Fernandes, K., Vinagre, P., &amp; Cortez, P. (2015), <em>A Proactive Intelligent Decision Support System for Predicting the Popularity of Online News</em>, EPIA 2015 ·
-          (2) Tsai, M.-J., &amp; Wu, Y.-Q. (2022), <em>Predicting online news popularity based on machine learning</em>, Computers &amp; Electrical Engineering ·
-          Dataset: UCI Machine Learning Repository (doi:10.24432/C5NS3V).
-          (Note: Fernandes et al. use rolling windows; Tsai &amp; Wu use imbalanced anomaly-detection framing with cover-image features, so treat the comparison as a yardstick.)
-        </p>
+        <ol class="muted refs">
+          <li>D. Hosseini, K. Sood, V. Bacha, “<a href="https://ieeexplore.ieee.org/document/9989268">News popularity prediction with machine learning</a>,” ICCCMLA, 2022.</li>
+          <li>D. Dipali, S. Deokar, A. Nayak, A. Shukla, B. P. Chetia, “<a href="https://ieeexplore.ieee.org/document/11379123">Predicting online news popularity: a regression-based approach</a>,” PuneCon, 2025.</li>
+          <li>L. Lou, J. Wang, X. Liu, “<a href="https://ieeexplore.ieee.org/document/10336574">A logistic-regression-based reduced model for predicting online news popularity</a>,” CCPQT, 2023.</li>
+        </ol>
       </div>
     </section>
   </div>

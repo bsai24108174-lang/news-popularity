@@ -1,105 +1,47 @@
-# News Popularity Lab
+# News Popularity 3D Lab
 
-Predict whether an online news article will reach **≥ 1,400 social shares** (the UCI *Online News Popularity* dataset median), explore the dataset in an interactive **Three.js 3D universe**, and compare our models against two published research papers.
+Predicts whether an online article will reach **1,400 social shares** (the dataset median), shown on a 3D landscape built from 2,500 real articles.
 
-**Group Members:** Muhammad Hanzala Rana (`24108174`) · Muhammad Yawar Abbas (`24108288`)
+**Live:** https://huggingface.co/spaces/HanzuRana/news-popularity-3d
 
----
+**Code:** https://github.com/bsai24108174-lang/news-popularity
 
-## Live Hugging Face Links (3-Repo Architecture, No Docker)
+**Models:** https://huggingface.co/HanzuRana/news-popularity-models
 
-| Component | Hugging Face URL | SDK / Type |
-|---|---|---|
-| **Model Repo** | https://huggingface.co/HanzuRana/news-popularity-models | Model Repo (`sklearn_bundle.joblib`, `metrics.json`, `config.json`) |
-| **Prediction API Space** | https://huggingface.co/spaces/HanzuRana/News_popularity | Gradio SDK (`@spaces.GPU`, `/predict`, `/predict_raw`) |
-| **3D Website Space** | https://huggingface.co/spaces/HanzuRana/news-popularity-3d | Static SDK (HTML / CSS / Three.js) connected live to API Space |
+**Group members:** Muhammad Hanzala Rana (24108174), Muhammad Yawar Abbas (24108288)
 
----
+## Results (80/20 stratified split, 7,929 test articles)
 
-## Repository Structure
+| Model | Based on | Accuracy | AUC | F1 |
+|---|---|---|---|---|
+| Gradient Boosting | [1] | 0.669 | 0.730 | 0.700 |
+| Random Forest | baseline | 0.665 | 0.724 | 0.700 |
+| Logistic Regression | baseline | 0.655 | 0.708 | 0.684 |
+| AdaBoost + Random Forest | [2] | 0.644 | 0.686 | 0.682 |
+| Decision Tree | baseline | 0.638 | 0.687 | 0.662 |
+| KNN (k=25) | baseline | 0.637 | 0.685 | 0.651 |
+| SMOTE + Logistic Regression | [3] | 0.629 | 0.674 | 0.643 |
+| Naive Bayes | baseline | 0.511 | 0.673 | 0.229 |
 
-```text
-.
-├── hf_deploy/
-│   ├── model_repo/          # Uploaded to HanzuRana/news-popularity-models
-│   ├── api_space/           # Uploaded to HanzuRana/News_popularity
-│   ├── web_3d_space/        # Uploaded to HanzuRana/news-popularity-3d
-│   └── deploy_all.py        # Deployment script (reads HF_TOKEN from env)
-├── news-popularity/
-│   ├── training/train.py    # Trains & evaluates 6 scikit-learn classifiers
-│   ├── models/              # Trained sklearn_bundle.joblib
-│   ├── docs/                # metrics.json and results.csv
-│   ├── web_src/viz.js       # Three.js 3D visualization source
-│   ├── static/              # Bundled Three.js scene + scene.json
-│   └── app.py               # Standalone local Gradio app
-├── .gitignore
-├── .gitattributes
-└── README.md
-```
+## How the papers are used
+- [1] Found gradient boosting best among regression methods. We use gradient boosting as our main classifier.
+- [2] Found AdaBoost with Random Forest best for predicting share counts, after outlier handling. We adapt it to classification and clip outliers.
+- [3] Used SMOTE, feature selection and logistic regression. We do the same with the top 20 features.
 
----
+These are our own adaptations, not exact replications, so their reported scores are not directly comparable with ours.
 
-## Model Evaluation Results
+## References
+1. D. Hosseini, K. Sood, V. Bacha, "News popularity prediction with machine learning," ICCCMLA, 2022. https://ieeexplore.ieee.org/document/9989268
+2. D. Dipali, S. Deokar, A. Nayak, A. Shukla, B. P. Chetia, "Predicting online news popularity: a regression-based approach," PuneCon, 2025. https://ieeexplore.ieee.org/document/11379123
+3. L. Lou, J. Wang, X. Liu, "A logistic-regression-based reduced model for predicting online news popularity," CCPQT, 2023. https://ieeexplore.ieee.org/document/10336574
 
-Hold-out test set: **7,929 articles** (80/20 stratified split of 39,644 Mashable articles, 58 features, target: `shares ≥ 1,400`).
+Dataset: Online News Popularity, UCI Machine Learning Repository, doi:10.24432/C5NS3V
 
-| Model | Accuracy | AUC | F1 |
-|---|---:|---:|---:|
-| **Random Forest** | **0.665** | **0.724** | **0.700** |
-| AdaBoost | 0.662 | 0.721 | 0.693 |
-| Logistic Regression | 0.655 | 0.708 | 0.684 |
-| Decision Tree (depth 6) | 0.638 | 0.687 | 0.662 |
-| KNN (k = 25) | 0.637 | 0.685 | 0.651 |
-| Naive Bayes | 0.511 | 0.673 | 0.229 |
-
-### Comparison with Published Research
-
-| Source / Model | Accuracy | AUC | Notes |
-|---|---:|---:|---|
-| **This Project — Random Forest** | **0.665** | **0.724** | 80/20 stratified split, 58 tabular features |
-| Fernandes, Vinagre & Cortez (2015) — Random Forest | 0.670 | 0.730 | Rolling-window evaluation, tabular features |
-| Fernandes et al. (2015) — AdaBoost | 0.660 | – | Rolling-window evaluation |
-| Fernandes et al. (2015) — SVM | 0.660 | – | Rolling-window evaluation |
-| Fernandes et al. (2015) — KNN | 0.620 | – | Rolling-window evaluation |
-| Fernandes et al. (2015) — Naive Bayes | 0.620 | – | Rolling-window evaluation |
-| Tsai & Wu (2022) — One-Class SVM + Autoencoder | 0.880 | – | Imbalanced anomaly framing + DeepSentiBank cover-image features |
-
----
-
-## How to Run Locally
-
-### 1. Run the Standalone App
+## Run
 ```bash
-cd news-popularity
+python -m http.server -d web     # open http://localhost:8000
 pip install -r requirements.txt
-python app.py
-# Open http://127.0.0.1:7860
+python training/train.py         # optional: retrain (needs data/OnlineNewsPopularity.csv)
+python deploy_to_hf.py                # update the website
+python deploy_to_hf.py --replace-old  # also replace the old API Space and model files
 ```
-
-### 2. Retrain Models (Optional)
-Download `OnlineNewsPopularity.csv` from the UCI ML Repository into `news-popularity/data/`, then run:
-```bash
-cd news-popularity
-python training/train.py
-```
-
-### 3. Call the Live Hugging Face API from Python
-```python
-from gradio_client import Client
-
-client = Client("HanzuRana/News_popularity")
-result = client.predict(
-    '{"num_imgs": 6, "num_videos": 1, "data_channel_is_tech": 1, "kw_avg_avg": 4200}',
-    api_name="/predict_raw",
-)
-print(result)
-```
-
----
-
-## References & Credits
-
-1. Fernandes, K., Vinagre, P., & Cortez, P. (2015). *A Proactive Intelligent Decision Support System for Predicting the Popularity of Online News*. EPIA 2015, Springer.
-2. Tsai, M.-J., & Wu, Y.-Q. (2022). *Predicting online news popularity based on machine learning*. Computers & Electrical Engineering.
-3. Dataset: Fernandes, K., Vinagre, P., Cortez, P., & Sernadela, P. (2015). *Online News Popularity*. UCI Machine Learning Repository (`doi:10.24432/C5NS3V`).
-4. Open-source libraries: `scikit-learn`, `pandas`, `numpy`, `joblib`, `Gradio`, `@gradio/client`, `huggingface_hub`, and `Three.js`.

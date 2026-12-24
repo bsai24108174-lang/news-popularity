@@ -1,0 +1,9 @@
+model,accuracy,auc,f1
+Gradient Boosting,0.6693,0.7299,0.6998
+AdaBoost + Random Forest,0.6441,0.6862,0.6822
+SMOTE + Logistic Regression,0.6295,0.6742,0.6427
+Random Forest,0.6648,0.724,0.6997
+Logistic Regression,0.6552,0.7075,0.684
+Decision Tree,0.6375,0.6867,0.6618
+KNN (k=25),0.6365,0.6847,0.651
+Naive Bayes,0.5112,0.6725,0.2285
