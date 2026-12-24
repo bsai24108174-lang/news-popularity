@@ -53,6 +53,9 @@
 ## Slide 5: Browser-Based Predictions & Static Hosting
 - **Runs in the browser:** `web/predict.js` uses `web/model.json` directly in the client browser — no separate Gradio API backend is needed.
 - **Interactive 3D views:** Switch between **Landscape**, **Models**, and **Accuracy** views.
+  - **Landscape & Models** update live when you change sliders, channel, or publish day.
+  - **Accuracy** stays fixed because it shows hold-out test accuracy on the **7,929 unseen test articles**, not a single-article score.
+- **Tabular input:** Models use pre-publication numeric features (counts, metadata, channel, publish day) rather than reading raw article text.
 - **Hosted on Hugging Face:** Static Space at https://huggingface.co/spaces/HanzuRana/news-popularity-3d.
 
 ---
