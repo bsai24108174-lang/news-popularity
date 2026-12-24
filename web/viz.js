@@ -7,9 +7,9 @@ import { OrbitControls } from "https://esm.sh/three@0.170.0/examples/jsm/control
 const N = 80, SIZE = 12, R = 2.6, H = 3.4, BW = 0.22;
 const LOW = new THREE.Color("#2f7bff"), MID = new THREE.Color("#8a5cf6"),
   HIGH = new THREE.Color("#ffc14d"), SEA = new THREE.Color("#0a1430");
-const LIVE = [["Gradient Boosting", "Gradient Boosting [1]", "#ff3d81"], ["AdaBoost + Random Forest", "AdaBoost + Forest [2]", "#ffc14d"],
-  ["SMOTE + Logistic Regression", "SMOTE + LogReg [3]", "#38e8ff"], ["Random Forest", "Random Forest", "#6ee7b7"],
-  ["Logistic Regression", "Logistic Regression", "#8a9cff"], ["Decision Tree", "Decision Tree", "#c084fc"]];
+const LIVE = [["Gradient Boosting", "Gradient Boosting [1] Hosseini 2022 (Our Best)", "#ff3d81"], ["AdaBoost + Random Forest", "AdaBoost + RF [2] Dipali 2025", "#ffc14d"],
+  ["SMOTE + Logistic Regression", "SMOTE + LogReg [3] Lou 2023", "#38e8ff"], ["Random Forest", "Random Forest (Baseline)", "#6ee7b7"],
+  ["Logistic Regression", "Logistic Regression (Baseline)", "#8a9cff"], ["Decision Tree", "Decision Tree (Baseline)", "#c084fc"]];
 const clamp = THREE.MathUtils.clamp;
 
 function label(text, color = "#fff") {
@@ -201,8 +201,11 @@ class NewsViz {
       const a = Math.PI * 2 * row.v;
       planet.position.set(Math.cos(a) * r, 0, -Math.sin(a) * r);
       planet.userData = row;
+      const tag = label(`${row.name} ${(row.v * 100).toFixed(1)}%`, row.color);
+      tag.scale.set(3.4, 0.48, 1);
+      tag.position.set(planet.position.x, 0.48, planet.position.z);
       this.planets.push(planet);
-      this.orbits.add(track, arc, planet);
+      this.orbits.add(track, arc, planet, tag);
     });
     const centre = label(rows.length ? (this.mode === "live" ? "Chance of being popular" : "Test accuracy") : "Run a prediction first");
     centre.position.y = 1.2;
