@@ -61,7 +61,27 @@
 
 ---
 
-## Slide 6: Live Demo & How to Run
+## Slide 6: Our Project vs. the 3 IEEE Papers (and the 3D Space)
+**Where each sits in the 3D app:**
+- **Landscape view:** Shows **2,500 real articles** and drops your current article marker on top.
+- **Models & Accuracy views:** Compare all **8 models** on the exact same **7,929 test articles** — highlighting our 3 paper adaptations (`[1]` Gradient Boosting, `[2]` AdaBoost + Random Forest, `[3]` SMOTE + Logistic Regression) alongside our 5 baselines. They are *not* the papers' original reported scores, since those used different setups.
+
+**What the papers' approaches can do that ours does not:**
+- **`[1]` & `[2]`** predict **continuous share counts** (regression) rather than only a binary popular/unpopular label (`≥ 1,400` shares).
+- **`[3]`** focuses on a **reduced feature set** (feature selection) with SMOTE balancing to simplify the model.
+
+**What our project does better:**
+- Fair, apples-to-apples comparison of **8 models** on the **exact same 80/20 stratified split** (`7,929` test articles).
+- Live, interactive **browser-based 3D visualization** with instant predictions and zero backend server needed.
+
+**What our current models can never do (by design):**
+- Cannot read or understand **raw article text, headlines, or cover images** — tabular pre-publication numbers only.
+- Cannot predict **exact share counts** (binary `≥ 1,400` threshold only).
+- Cannot tell which single model is "right" on a brand-new unseen article before its real shares are known.
+
+---
+
+## Slide 7: Live Demo & How to Run
 - **Live demo:** https://huggingface.co/spaces/HanzuRana/news-popularity-3d
 - **Run locally:**
   ```bash
@@ -74,7 +94,7 @@
 
 ---
 
-## Slide 7: References
+## Slide 8: References
 1. D. Hosseini, K. Sood, V. Bacha, "News popularity prediction with machine learning," ICCCMLA, 2022. https://ieeexplore.ieee.org/document/9989268
 2. D. Dipali, S. Deokar, A. Nayak, A. Shukla, B. P. Chetia, "Predicting online news popularity: a regression-based approach," PuneCon, 2025. https://ieeexplore.ieee.org/document/11379123
 3. L. Lou, J. Wang, X. Liu, "A logistic-regression-based reduced model for predicting online news popularity," CCPQT, 2023. https://ieeexplore.ieee.org/document/10336574
