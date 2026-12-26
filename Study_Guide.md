@@ -115,7 +115,27 @@ The further a planet travels around its orbit, the higher its live probability (
 
 ---
 
-## 4. References
+## 4. Team Work Division (50 / 50)
+
+### Muhammad Hanzala Rana (`24108174`)
+- **Dataset & Preprocessing:** UCI *Online News Popularity* dataset loading, binary target creation (`≥ 1,400` shares), 80/20 stratified split (`7,929` test articles), and median defaults for unshown features.
+- **Paper Adaptations & Main Model:** Implemented and evaluated **Gradient Boosting (`[1]`)**, **AdaBoost + Random Forest (`[2]`)**, and **SMOTE + Logistic Regression (`[3]`)**, plus model export to `web/model.json`.
+- **Deployment & Repo:** Set up the GitHub repository, Hugging Face model repo, and static Space deployment (`deploy_to_hf.py`).
+- **Presentation Slides to Lead:** **Slide 1 (Title), Slide 2 (Problem & Dataset), Slide 3 (3 IEEE Papers), Slide 5 (Browser-Based Predictions & How It Works).**
+- **Viva Questions to Own:** `Q1`, `Q2`, `Q4`, `Q6`, `Q7`, `Q15`.
+
+### Muhammad Yawar Abbas (`24108288`)
+- **Baseline Models & Evaluation:** Implemented and evaluated the 5 baselines (**Random Forest, Logistic Regression, Decision Tree, KNN `k=25`, Naive Bayes**) and compiled the 8-model comparison metrics (`docs/results.csv`).
+- **3D Visualization & Frontend UI:** Built and integrated the interactive Three.js 3D scene (**Landscape**, **Models**, and **Accuracy** orbit views with labels), sliders, what-if suggestions panel, and accuracy table (`web/index.html`, `web/app.js`, `web/viz.js`, `web/style.css`).
+- **Documentation & Live Demo:** Co-authored `Project_Report.md`, `Presentation_Slides.md`, and led testing of the sliders and live 3D views.
+- **Presentation Slides to Lead:** **Slide 4 (Models & Results), Slide 6 (Our Project vs. the 3 IEEE Papers), Slide 7 (Live Demo & How to Run), Slide 8 (References).**
+- **Viva Questions to Own:** `Q3`, `Q5`, `Q8`, `Q9`, `Q10`, `Q11`, `Q12`, `Q13`, `Q14`.
+
+*(Tip: Both of you should still read all Q&A items above in case your Sir asks either of you a question from the other person's part.)*
+
+---
+
+## 5. References
 
 1. D. Hosseini, K. Sood, V. Bacha, "News popularity prediction with machine learning," ICCCMLA, 2022. https://ieeexplore.ieee.org/document/9989268
 2. D. Dipali, S. Deokar, A. Nayak, A. Shukla, B. P. Chetia, "Predicting online news popularity: a regression-based approach," PuneCon, 2025. https://ieeexplore.ieee.org/document/11379123
